@@ -1,0 +1,38 @@
+{
+  "id": "ch1_01",
+  "chapter": 1,
+  "order": 1,
+  "title": "첫 번째 심기",
+  "story": "안녕하세요, 젊은 농부님! 저는 호박씨 할아버지예요. 이 농장에서 Python을 배우며 농사를 지어볼까요? 먼저 (0,0) 위치에 당근 하나를 심어보세요!",
+  "learningGoal": "함수 호출과 인자 전달",
+  "allowedApi": ["plant"],
+  "startState": {
+    "farm": [
+      [null, null, null, null, null],
+      [null, null, null, null, null],
+      [null, null, null, null, null],
+      [null, null, null, null, null],
+      [null, null, null, null, null]
+    ],
+    "inventory": {"carrot": 0, "potato": 0, "corn": 0},
+    "tick": 0
+  },
+  "objectives": [
+    {
+      "id": "obj1",
+      "type": "cell_state",
+      "position": {"x": 0, "y": 0},
+      "expectedState": "planted",
+      "description": "(0,0)에 작물 심기"
+    }
+  ],
+  "hints": [
+    "plant() 함수는 세 개의 인자가 필요해요: x좌표, y좌표, 작물이름",
+    "plant(0, 0, 'carrot') 처럼 작성해보세요!",
+    "작물 이름은 따옴표로 감싸야 해요: 'carrot'"
+  ],
+  "starterCode": "# (0, 0) 위치에 당근을 심어볼까요?\n# plant(x, y, 작물이름) 함수를 사용하세요\n",
+  "solution": "plant(0, 0, 'carrot')",
+  "successMessage": "훌륭해요! 첫 번째 작물을 심었어요! 함수에 인자를 전달하는 법을 배웠네요.",
+  "failMessage": "아직 (0,0)에 작물이 심어지지 않았어요. plant() 함수를 사용해보세요!"
+}

@@ -1,0 +1,63 @@
+{
+  "id": "errors",
+  "name": "에러 설명",
+  "keywords": ["에러", "오류", "error", "안돼", "실패", "문제"],
+  "topics": {
+    "syntax_error": {
+      "id": "syntax_error",
+      "questionPatterns": ["SyntaxError", "문법", "오타", "syntax"],
+      "answer": "문법 오류(SyntaxError)는 코드 형식이 잘못됐을 때 나와요. 괄호, 따옴표, 콜론을 확인해보세요!",
+      "example": "# 잘못된 예\nprint('hello  # 따옴표 안 닫음\n\n# 올바른 예\nprint('hello')",
+      "related": ["indentation", "colon"]
+    },
+    "name_error": {
+      "id": "name_error",
+      "questionPatterns": ["NameError", "이름", "정의", "없"],
+      "answer": "이름 오류(NameError)는 없는 변수나 함수를 사용했을 때 나와요. 오타가 있는지 확인해보세요!",
+      "example": "# 잘못된 예\nplnt(0, 0, 'carrot')  # plant 오타\n\n# 올바른 예\nplant(0, 0, 'carrot')",
+      "related": ["variable", "function"]
+    },
+    "type_error": {
+      "id": "type_error",
+      "questionPatterns": ["TypeError", "타입", "종류", "숫자 문자"],
+      "answer": "타입 오류(TypeError)는 잘못된 종류의 값을 사용했을 때 나와요. 숫자와 문자열을 구분해보세요!",
+      "example": "# 잘못된 예\nplant('0', '0', 'carrot')  # 좌표는 숫자여야 함\n\n# 올바른 예\nplant(0, 0, 'carrot')",
+      "related": ["string", "number"]
+    },
+    "indentation_error": {
+      "id": "indentation_error",
+      "questionPatterns": ["IndentationError", "들여쓰기", "indent"],
+      "answer": "들여쓰기 오류는 for, if, def 다음 줄의 들여쓰기가 잘못됐을 때 나와요. 스페이스 4칸으로 들여쓰세요!",
+      "example": "# 잘못된 예\nfor x in range(5):\nplant(x, 0, 'carrot')  # 들여쓰기 없음\n\n# 올바른 예\nfor x in range(5):\n    plant(x, 0, 'carrot')  # 4칸 들여쓰기",
+      "related": ["for_loop", "if_statement"]
+    },
+    "index_error": {
+      "id": "index_error",
+      "questionPatterns": ["IndexError", "인덱스", "범위", "넘"],
+      "answer": "인덱스 오류는 리스트의 범위를 벗어났을 때 나와요. 농장은 0~4 범위예요!",
+      "example": "# 잘못된 예\nplant(5, 0, 'carrot')  # 5는 범위 밖\n\n# 올바른 예\nplant(4, 0, 'carrot')  # 0~4 범위 안",
+      "related": ["coordinates"]
+    },
+    "infinite_loop": {
+      "id": "infinite_loop",
+      "questionPatterns": ["무한", "멈춤", "안끝", "loop"],
+      "answer": "무한 루프는 반복문이 끝나지 않을 때 발생해요. while문에는 반드시 종료 조건이 있어야 해요!",
+      "example": "# 무한 루프 (위험!)\nwhile True:\n    print('무한!')\n\n# 안전한 반복\nfor i in range(10):\n    print(i)",
+      "related": ["for_loop", "while"]
+    },
+    "colon": {
+      "id": "colon",
+      "questionPatterns": ["콜론", ":", "빠뜨"],
+      "answer": "for, if, def, while 뒤에는 반드시 콜론(:)이 있어야 해요!",
+      "example": "# 잘못된 예\nfor x in range(5)\n    plant(x, 0, 'carrot')\n\n# 올바른 예\nfor x in range(5):  # 콜론 있음!\n    plant(x, 0, 'carrot')",
+      "related": ["syntax_error"]
+    },
+    "parenthesis": {
+      "id": "parenthesis",
+      "questionPatterns": ["괄호", "(", ")"],
+      "answer": "함수 호출할 때는 괄호가 필요해요. 열고 닫는 괄호 개수가 같아야 해요!",
+      "example": "# 잘못된 예\nplant(0, 0, 'carrot'  # 닫는 괄호 없음\n\n# 올바른 예\nplant(0, 0, 'carrot')",
+      "related": ["function", "syntax_error"]
+    }
+  }
+}

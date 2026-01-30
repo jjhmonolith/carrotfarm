@@ -1,0 +1,44 @@
+{
+  "id": "ch1_07",
+  "chapter": 1,
+  "order": 7,
+  "title": "전체 농장",
+  "story": "이번에는 5x5 농장 전체에 작물을 심어볼까요? 반복문 안에 반복문을 넣으면 2차원으로 반복할 수 있어요!",
+  "learningGoal": "중첩 반복문",
+  "allowedApi": ["plant"],
+  "startState": {
+    "farm": [
+      [null, null, null, null, null],
+      [null, null, null, null, null],
+      [null, null, null, null, null],
+      [null, null, null, null, null],
+      [null, null, null, null, null]
+    ],
+    "inventory": {"carrot": 0, "potato": 0, "corn": 0},
+    "tick": 0
+  },
+  "objectives": [
+    {
+      "id": "obj1",
+      "type": "plant_count",
+      "target": "carrot",
+      "count": 25,
+      "description": "당근 25개 심기 (전체 농장)"
+    },
+    {
+      "id": "obj2",
+      "type": "code_constraint",
+      "constraint": "uses_for",
+      "description": "for 문 사용하기"
+    }
+  ],
+  "hints": [
+    "바깥 반복문은 y(줄)를, 안쪽 반복문은 x(칸)를 담당해요.",
+    "for y in range(5): 안에 for x in range(5): 를 넣어보세요.",
+    "안쪽 반복문은 바깥쪽보다 더 들여쓰기해야 해요!"
+  ],
+  "starterCode": "# 5x5 농장 전체에 당근을 심어보세요\n# 반복문 안에 반복문을 사용해야 해요\n",
+  "solution": "for y in range(5):\n    for x in range(5):\n        plant(x, y, 'carrot')",
+  "successMessage": "와! 농장 전체를 가득 채웠어요! 중첩 반복문의 힘을 느꼈죠?",
+  "failMessage": "중첩 반복문을 사용해서 농장 전체에 당근을 심어보세요!"
+}

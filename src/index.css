@@ -1,0 +1,508 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom animations for NPC components */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-blink {
+  animation: blink 0.8s infinite;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 3s linear infinite;
+}
+
+/* Mission component animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bounceIn {
+  0% { opacity: 0; transform: scale(0.9); }
+  50% { transform: scale(1.02); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes checkmark {
+  0% { stroke-dashoffset: 24; }
+  100% { stroke-dashoffset: 0; }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+.animate-slideDown {
+  animation: slideDown 0.2s ease-out forwards;
+}
+
+.animate-bounceIn {
+  animation: bounceIn 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+}
+
+.animate-float {
+  animation: float 2s ease-in-out infinite;
+}
+
+.animate-checkmark {
+  stroke-dasharray: 24;
+  animation: checkmark 0.4s ease-out 0.2s forwards;
+}
+
+/* Phase 4: Farm action animations */
+@keyframes grow {
+  0% { transform: scale(0.5); opacity: 0; }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: 0; transform: scale(0) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.2) rotate(180deg); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-4px); }
+  40%, 80% { transform: translateX(4px); }
+}
+
+@keyframes waterRipple {
+  0% { transform: scale(0.8); opacity: 0.8; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+@keyframes plantPop {
+  0% { transform: scale(0) translateY(10px); }
+  60% { transform: scale(1.2) translateY(-5px); }
+  100% { transform: scale(1) translateY(0); }
+}
+
+@keyframes harvestBounce {
+  0% { transform: scale(1); }
+  30% { transform: scale(0.9); }
+  60% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.4); }
+  50% { box-shadow: 0 0 0 8px rgba(250, 204, 21, 0); }
+}
+
+.animate-grow {
+  animation: grow 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.animate-sparkle {
+  animation: sparkle 0.6s ease-out forwards;
+}
+
+.animate-shake {
+  animation: shake 0.4s ease-in-out;
+}
+
+.animate-water-ripple {
+  animation: waterRipple 0.5s ease-out forwards;
+}
+
+.animate-plant-pop {
+  animation: plantPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.animate-harvest-bounce {
+  animation: harvestBounce 0.4s ease-out forwards;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 1.5s ease-in-out infinite;
+}
+
+:root {
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: #F6F0E6;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* 접근성: CSS 변수 기본값 */
+:root {
+  --animation-duration: 300ms;
+  --transition-duration: 300ms;
+}
+
+/* 접근성: 모션 감소 모드 (시스템 설정) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* 접근성: 고대비 모드 */
+.high-contrast {
+  --bg-primary: #000000;
+  --text-primary: #ffffff;
+  --border-color: #ffffff;
+}
+
+.high-contrast .bg-amber-100 { background-color: #fffbeb; }
+.high-contrast .bg-green-100 { background-color: #dcfce7; }
+.high-contrast .text-gray-600 { color: #1f2937; }
+.high-contrast .border-amber-200 { border-color: #fbbf24; }
+
+/* 접근성: 포커스 표시 강화 */
+:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+}
+
+/* CSS 변수 기반 애니메이션 (접근성 설정 연동) */
+.transition-accessible {
+  transition-duration: var(--transition-duration);
+}
+
+.animate-accessible {
+  animation-duration: var(--animation-duration);
+}
+
+/* ========================================
+   게임 스타일 UI 컴포넌트
+   ======================================== */
+
+/* FAB 플로팅 애니메이션 */
+@keyframes fab-float {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-8px) rotate(2deg); }
+}
+
+/* 말풍선 팝업 애니메이션 */
+@keyframes bubble-pop {
+  0% { transform: scale(0) translateY(10px); opacity: 0; }
+  60% { transform: scale(1.05) translateY(-3px); opacity: 1; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+/* 픽셀 펄스 효과 */
+@keyframes pixel-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+}
+
+/* 힌트 글로우 효과 */
+@keyframes hint-glow {
+  0%, 100% { box-shadow: 0 0 5px rgba(255, 215, 0, 0.3); }
+  50% { box-shadow: 0 0 15px rgba(255, 215, 0, 0.6), 0 0 30px rgba(255, 215, 0, 0.3); }
+}
+
+/* FAB 확장 애니메이션 */
+@keyframes fab-expand {
+  from {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+  }
+  to {
+    width: 360px;
+    height: 480px;
+    border-radius: 24px;
+  }
+}
+
+/* 게임 카드 스타일 */
+.game-card {
+  border: 4px solid #8B4513;
+  border-radius: 16px;
+  box-shadow:
+    4px 4px 0 #6B3410,
+    -2px -2px 0 #DEB887 inset;
+  background: linear-gradient(180deg, #FFFDD0 0%, #F6F0E6 100%);
+  overflow: hidden;
+}
+
+.game-card-header {
+  background: linear-gradient(90deg, #E07A3F 0%, #FF8C42 100%);
+  border-bottom: 3px solid #8B4513;
+  padding: 10px 16px;
+  color: white;
+  font-weight: 700;
+  text-shadow: 1px 1px 0 #6B3410;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.game-card-body {
+  padding: 16px;
+}
+
+/* 게임 버튼 스타일 */
+.game-button {
+  background: linear-gradient(180deg, #FF8C42 0%, #E07A3F 100%);
+  border: 3px solid #8B4513;
+  border-radius: 12px;
+  box-shadow: 0 4px 0 #6B3410;
+  transform: translateY(0);
+  transition: all 0.1s ease;
+  color: white;
+  font-weight: 600;
+  text-shadow: 1px 1px 0 rgba(0,0,0,0.3);
+  cursor: pointer;
+}
+
+.game-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #6B3410;
+  filter: brightness(1.05);
+}
+
+.game-button:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #6B3410;
+}
+
+.game-button:disabled {
+  background: linear-gradient(180deg, #B0B0B0 0%, #909090 100%);
+  border-color: #666;
+  box-shadow: 0 4px 0 #555;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* 게임 버튼 변형 */
+.game-button-secondary {
+  background: linear-gradient(180deg, #4ECDC4 0%, #3DB5AD 100%);
+}
+
+.game-button-success {
+  background: linear-gradient(180deg, #27AE60 0%, #1E8449 100%);
+}
+
+.game-button-danger {
+  background: linear-gradient(180deg, #E74C3C 0%, #C0392B 100%);
+}
+
+/* 게임 뱃지 스타일 */
+.game-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  background: linear-gradient(180deg, #FFE66D 0%, #FFC107 100%);
+  border: 2px solid #D4A900;
+  border-radius: 20px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #6B4423;
+  text-shadow: none;
+  box-shadow: 0 2px 0 #B8960A;
+}
+
+/* 게임 진행률 바 (체력바 스타일) */
+.game-progress-bar {
+  position: relative;
+  height: 24px;
+  background: linear-gradient(180deg, #3D3D3D 0%, #2D2D2D 100%);
+  border: 3px solid #1A1A1A;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.game-progress-fill {
+  height: 100%;
+  background: linear-gradient(180deg, #4ADE80 0%, #22C55E 50%, #16A34A 100%);
+  border-radius: 8px;
+  transition: width 0.5s ease;
+  box-shadow: 0 0 10px rgba(74, 222, 128, 0.5);
+}
+
+.game-progress-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: white;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+}
+
+/* 나무 프레임 효과 */
+.wood-frame {
+  border: 6px solid #8B4513;
+  border-radius: 16px;
+  box-shadow:
+    inset 0 0 0 2px #DEB887,
+    4px 4px 0 #6B3410;
+  background: linear-gradient(135deg, #DEB887 0%, #C9A27D 100%);
+}
+
+/* FAB 컨테이너 */
+.fab-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 50;
+}
+
+.fab-button {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 4px solid #8B4513;
+  box-shadow:
+    0 4px 0 #6B3410,
+    0 8px 16px rgba(0,0,0,0.2);
+  background: linear-gradient(180deg, #FFE66D 0%, #FFA500 100%);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.fab-button:hover {
+  transform: scale(1.05);
+  box-shadow:
+    0 6px 0 #6B3410,
+    0 12px 20px rgba(0,0,0,0.25);
+}
+
+.fab-button img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+/* FAB 채팅창 */
+.fab-chat {
+  width: 360px;
+  height: 500px;
+  border-radius: 24px;
+  border: 4px solid #8B4513;
+  box-shadow:
+    4px 4px 0 #6B3410,
+    0 8px 32px rgba(0,0,0,0.3);
+  background: #FFFDD0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+@media (max-width: 640px) {
+  .fab-chat {
+    width: calc(100vw - 32px);
+    height: calc(100vh - 120px);
+    bottom: 80px;
+    right: 16px;
+  }
+}
+
+/* 채팅 메시지 스타일 */
+.chat-message {
+  max-width: 85%;
+  padding: 10px 14px;
+  border-radius: 16px;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.chat-message-user {
+  background: linear-gradient(180deg, #4ECDC4 0%, #3DB5AD 100%);
+  color: white;
+  margin-left: auto;
+  border-bottom-right-radius: 4px;
+  box-shadow: 0 2px 0 #2D8F88;
+}
+
+.chat-message-grandpa {
+  background: linear-gradient(180deg, #FFE66D 0%, #FFC107 100%);
+  color: #6B4423;
+  margin-right: auto;
+  border-bottom-left-radius: 4px;
+  box-shadow: 0 2px 0 #D4A900;
+}
+
+/* 탭 네비게이션 (모바일) */
+.tab-nav {
+  display: flex;
+  background: linear-gradient(180deg, #E07A3F 0%, #D06A2F 100%);
+  border-bottom: 3px solid #8B4513;
+}
+
+.tab-button {
+  flex: 1;
+  padding: 12px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.7);
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tab-button.active {
+  color: white;
+  background: rgba(0,0,0,0.1);
+  box-shadow: inset 0 -3px 0 #FFE66D;
+}
+
+/* 인벤토리 슬롯 */
+.inventory-slot {
+  width: 56px;
+  height: 56px;
+  background: linear-gradient(180deg, #F6F0E6 0%, #E6D9C6 100%);
+  border: 3px solid #8B4513;
+  border-radius: 12px;
+  box-shadow:
+    inset 0 2px 4px rgba(0,0,0,0.1),
+    0 2px 0 #6B3410;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+}
+
+.inventory-slot-count {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #6B4423;
+  margin-top: -4px;
+}

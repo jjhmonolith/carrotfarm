@@ -1,0 +1,51 @@
+{
+  "id": "ch1_08",
+  "chapter": 1,
+  "order": 8,
+  "title": "나만의 함수",
+  "story": "같은 작업을 반복할 때마다 코드를 다시 쓰는 건 비효율적이에요. 나만의 함수를 만들면 이름만 부르면 그 작업을 할 수 있어요!",
+  "learningGoal": "함수 정의 (def)",
+  "allowedApi": ["plant", "water", "tick"],
+  "startState": {
+    "farm": [
+      [null, null, null, null, null],
+      [null, null, null, null, null],
+      [null, null, null, null, null],
+      [null, null, null, null, null],
+      [null, null, null, null, null]
+    ],
+    "inventory": {"carrot": 0, "potato": 0, "corn": 0},
+    "tick": 0
+  },
+  "objectives": [
+    {
+      "id": "obj1",
+      "type": "code_constraint",
+      "constraint": "uses_def",
+      "description": "함수 정의하기 (def)"
+    },
+    {
+      "id": "obj2",
+      "type": "cell_state",
+      "position": {"x": 0, "y": 0},
+      "expectedState": "growing",
+      "description": "(0,0)에서 작물 키우기"
+    },
+    {
+      "id": "obj3",
+      "type": "cell_state",
+      "position": {"x": 1, "y": 0},
+      "expectedState": "growing",
+      "description": "(1,0)에서 작물 키우기"
+    }
+  ],
+  "hints": [
+    "def 함수이름(매개변수): 로 함수를 정의해요.",
+    "예: def grow_carrot(x, y): 라고 쓰고, 그 아래에 심고 물주는 코드를 넣어요.",
+    "함수를 정의한 후 grow_carrot(0, 0) 처럼 호출해서 사용해요!"
+  ],
+  "starterCode": "# 당근을 심고 물을 주는 함수를 만들어보세요\n# def grow_carrot(x, y):\n#     여기에 코드를 작성\n\n# 함수를 만든 후 두 곳에서 사용해보세요\n",
+  "solution": "def grow_carrot(x, y):\n    plant(x, y, 'carrot')\n    water(x, y)\n    tick(1)\n\ngrow_carrot(0, 0)\ngrow_carrot(1, 0)",
+  "successMessage": "축하해요! 나만의 함수를 만들었어요! 이제 진정한 프로그래머예요!",
+  "failMessage": "def 키워드로 함수를 정의하고, 두 위치에서 사용해보세요!"
+}

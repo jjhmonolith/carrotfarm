@@ -1,0 +1,70 @@
+{
+  "id": "python_basics",
+  "name": "Python 기초",
+  "keywords": ["변수", "variable", "함수", "function", "반복", "loop", "조건", "if"],
+  "topics": {
+    "variable": {
+      "id": "variable",
+      "questionPatterns": ["변수가 뭐", "변수란", "변수 사용", "값 저장"],
+      "answer": "변수는 값을 저장하는 상자예요. x = 5 라고 쓰면 x라는 상자에 5를 넣는 거예요.",
+      "example": "crop = 'carrot'\nplant(0, 0, crop)",
+      "related": ["assignment"]
+    },
+    "function": {
+      "id": "function",
+      "questionPatterns": ["함수가 뭐", "함수란", "함수 호출", "def 가 뭐"],
+      "answer": "함수는 미리 정해진 작업을 하는 명령이에요. plant(), water() 같은 것들이 함수예요.",
+      "example": "plant(0, 0, 'carrot')  # plant 함수 호출",
+      "related": ["def", "arguments"]
+    },
+    "def": {
+      "id": "def",
+      "questionPatterns": ["def 사용", "함수 만들기", "함수 정의", "나만의 함수"],
+      "answer": "def 키워드로 나만의 함수를 만들 수 있어요. def 함수이름(): 형태로 작성해요.",
+      "example": "def grow(x, y):\n    plant(x, y, 'carrot')\n    water(x, y)",
+      "related": ["function"]
+    },
+    "for_loop": {
+      "id": "for_loop",
+      "questionPatterns": ["for 뭐", "for 사용", "반복문", "for in", "여러번"],
+      "answer": "for 반복문은 같은 작업을 여러 번 반복할 때 사용해요. for x in range(5): 는 x를 0~4로 바꿔가며 5번 반복해요.",
+      "example": "for x in range(5):\n    plant(x, 0, 'carrot')",
+      "related": ["range", "while"]
+    },
+    "range": {
+      "id": "range",
+      "questionPatterns": ["range 뭐", "range 사용", "숫자 범위"],
+      "answer": "range(n)은 0부터 n-1까지의 숫자를 만들어요. range(5)는 0, 1, 2, 3, 4예요.",
+      "example": "for i in range(3):\n    print(i)  # 0, 1, 2 출력",
+      "related": ["for_loop"]
+    },
+    "if_statement": {
+      "id": "if_statement",
+      "questionPatterns": ["if 뭐", "if 사용", "조건문", "조건 확인"],
+      "answer": "if 조건문은 조건이 참일 때만 코드를 실행해요. if 조건: 형태로 작성해요.",
+      "example": "if cell.state == 'ready':\n    harvest(0, 0)",
+      "related": ["condition", "else"]
+    },
+    "indentation": {
+      "id": "indentation",
+      "questionPatterns": ["들여쓰기", "indent", "스페이스", "탭"],
+      "answer": "Python에서는 들여쓰기가 중요해요! for, if, def 다음 줄은 스페이스 4칸으로 들여써야 해요.",
+      "example": "for x in range(5):\n    plant(x, 0, 'carrot')  # 4칸 들여쓰기!",
+      "related": ["for_loop", "if_statement", "def"]
+    },
+    "string": {
+      "id": "string",
+      "questionPatterns": ["문자열", "따옴표", "string", "글자"],
+      "answer": "문자열은 글자들의 모음이에요. 따옴표로 감싸서 표현해요: 'carrot' 또는 \"carrot\"",
+      "example": "crop = 'carrot'\nprint(crop)",
+      "related": ["variable"]
+    },
+    "print": {
+      "id": "print",
+      "questionPatterns": ["print", "출력", "화면에"],
+      "answer": "print() 함수는 값을 화면에 출력해요. 디버깅할 때 유용해요!",
+      "example": "print('Hello')\nprint(5 + 3)  # 8 출력",
+      "related": ["function"]
+    }
+  }
+}

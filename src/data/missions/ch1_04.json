@@ -1,0 +1,44 @@
+{
+  "id": "ch1_04",
+  "chapter": 1,
+  "order": 4,
+  "title": "변수 사용하기",
+  "story": "같은 값을 여러 번 쓰는 건 비효율적이에요. 변수에 값을 저장해두면 편리하게 재사용할 수 있어요!",
+  "learningGoal": "변수 선언과 사용",
+  "allowedApi": ["plant"],
+  "startState": {
+    "farm": [
+      [null, null, null, null, null],
+      [null, null, null, null, null],
+      [null, null, null, null, null],
+      [null, null, null, null, null],
+      [null, null, null, null, null]
+    ],
+    "inventory": {"carrot": 0, "potato": 0, "corn": 0},
+    "tick": 0
+  },
+  "objectives": [
+    {
+      "id": "obj1",
+      "type": "plant_count",
+      "target": "carrot",
+      "count": 2,
+      "description": "당근 2개 심기"
+    },
+    {
+      "id": "obj2",
+      "type": "code_constraint",
+      "constraint": "uses_variable",
+      "description": "변수를 사용하기"
+    }
+  ],
+  "hints": [
+    "변수는 crop = 'carrot' 처럼 만들어요.",
+    "변수를 만들면 plant(0, 0, crop) 처럼 사용할 수 있어요.",
+    "같은 변수로 여러 곳에 심어보세요!"
+  ],
+  "starterCode": "# 변수에 작물 이름을 저장해보세요\n# 예: crop = 'carrot'\n# 그리고 변수를 사용해서 두 곳에 심어보세요\n",
+  "solution": "crop = 'carrot'\nplant(0, 0, crop)\nplant(1, 0, crop)",
+  "successMessage": "훌륭해요! 변수를 사용하니 코드가 더 깔끔해졌죠?",
+  "failMessage": "변수를 만들어서 두 곳에 당근을 심어보세요!"
+}

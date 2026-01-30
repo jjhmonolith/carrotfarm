@@ -1,0 +1,50 @@
+{
+  "id": "ch1_06",
+  "chapter": 1,
+  "order": 6,
+  "title": "한 줄 심기",
+  "story": "한 줄에 당근 5개를 심어볼까요? 같은 코드를 5번 쓰는 건 너무 비효율적이에요. for 반복문을 사용하면 한 번에 처리할 수 있어요!",
+  "learningGoal": "for 반복문과 range() 함수",
+  "allowedApi": ["plant"],
+  "startState": {
+    "farm": [
+      [null, null, null, null, null],
+      [null, null, null, null, null],
+      [null, null, null, null, null],
+      [null, null, null, null, null],
+      [null, null, null, null, null]
+    ],
+    "inventory": {"carrot": 0, "potato": 0, "corn": 0},
+    "tick": 0
+  },
+  "objectives": [
+    {
+      "id": "obj1",
+      "type": "plant_count",
+      "target": "carrot",
+      "count": 5,
+      "description": "당근 5개 심기"
+    },
+    {
+      "id": "obj2",
+      "type": "code_constraint",
+      "constraint": "uses_for",
+      "description": "for 문 사용하기"
+    },
+    {
+      "id": "obj3",
+      "type": "code_constraint",
+      "constraint": "uses_range",
+      "description": "range() 함수 사용하기"
+    }
+  ],
+  "hints": [
+    "for x in range(5): 는 x를 0, 1, 2, 3, 4로 바꿔가며 반복해요.",
+    "반복문 안에 plant(x, 0, 'carrot')를 넣으면 0번째 줄 전체에 심을 수 있어요.",
+    "들여쓰기(스페이스 4칸)를 잊지 마세요!"
+  ],
+  "starterCode": "# 0번째 줄(y=0)에 당근 5개를 심어보세요\n# for x in range(5): 를 사용해보세요\n",
+  "solution": "for x in range(5):\n    plant(x, 0, 'carrot')",
+  "successMessage": "대단해요! 반복문으로 한 줄을 가득 심었어요! 이제 코드가 훨씬 간결해졌죠?",
+  "failMessage": "for 문과 range()를 사용해서 한 줄에 당근 5개를 심어보세요!"
+}

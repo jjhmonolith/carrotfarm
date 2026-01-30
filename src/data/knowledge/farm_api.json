@@ -1,0 +1,70 @@
+{
+  "id": "farm_api",
+  "name": "농장 API",
+  "keywords": ["plant", "water", "harvest", "tick", "심기", "물주기", "수확", "get_cell"],
+  "topics": {
+    "plant": {
+      "id": "plant",
+      "questionPatterns": ["plant", "심기", "작물 심", "어떻게 심"],
+      "answer": "plant(x, y, 작물이름) 함수로 작물을 심어요. x와 y는 0~4 사이의 좌표예요.",
+      "example": "plant(0, 0, 'carrot')  # (0,0)에 당근 심기\nplant(1, 2, 'potato')  # (1,2)에 감자 심기",
+      "related": ["water", "coordinates", "crops"]
+    },
+    "water": {
+      "id": "water",
+      "questionPatterns": ["water", "물주기", "물 주", "물을"],
+      "answer": "water(x, y) 함수로 물을 줘요. 물을 주면 작물이 자랄 수 있어요.",
+      "example": "water(0, 0)  # (0,0)에 물 주기",
+      "related": ["plant", "tick", "growth"]
+    },
+    "harvest": {
+      "id": "harvest",
+      "questionPatterns": ["harvest", "수확", "거두", "따"],
+      "answer": "harvest(x, y) 함수로 다 자란 작물을 수확해요. 아직 안 자랐으면 수확할 수 없어요.",
+      "example": "harvest(0, 0)  # (0,0)에서 수확",
+      "related": ["plant", "ready"]
+    },
+    "tick": {
+      "id": "tick",
+      "questionPatterns": ["tick", "시간", "기다", "자라"],
+      "answer": "tick(n) 함수로 시간을 n만큼 흘려보내요. 물을 주고 tick()을 실행하면 작물이 자라요.",
+      "example": "water(0, 0)\ntick(1)  # 시간 1 경과",
+      "related": ["water", "growth"]
+    },
+    "get_cell": {
+      "id": "get_cell",
+      "questionPatterns": ["get_cell", "셀 상태", "상태 확인", "확인하"],
+      "answer": "get_cell(x, y) 함수로 셀의 상태를 확인해요. state, crop, stage 등의 정보를 얻을 수 있어요.",
+      "example": "cell = get_cell(0, 0)\nprint(cell.state)  # 'empty', 'planted', 'growing', 'ready' 중 하나",
+      "related": ["cell_state", "if_statement"]
+    },
+    "coordinates": {
+      "id": "coordinates",
+      "questionPatterns": ["좌표", "x y", "위치", "어디"],
+      "answer": "농장은 5x5 그리드예요. x는 가로(0~4), y는 세로(0~4) 좌표예요. (0,0)은 왼쪽 위 모서리예요.",
+      "example": "# (0,0) = 왼쪽 위\n# (4,0) = 오른쪽 위\n# (0,4) = 왼쪽 아래",
+      "related": ["plant", "grid"]
+    },
+    "crops": {
+      "id": "crops",
+      "questionPatterns": ["작물", "뭐 심", "당근", "감자", "옥수수"],
+      "answer": "심을 수 있는 작물: 'carrot'(당근), 'potato'(감자), 'corn'(옥수수). 각각 자라는 속도가 달라요.",
+      "example": "plant(0, 0, 'carrot')\nplant(1, 0, 'potato')\nplant(2, 0, 'corn')",
+      "related": ["plant", "growth"]
+    },
+    "growth": {
+      "id": "growth",
+      "questionPatterns": ["성장", "자라", "키우", "얼마나"],
+      "answer": "작물이 자라려면 물을 주고 시간을 보내야 해요. 당근은 3단계, 감자는 4단계, 옥수수는 5단계예요.",
+      "example": "# 당근 키우기\nplant(0, 0, 'carrot')\nfor i in range(3):\n    water(0, 0)\n    tick(1)",
+      "related": ["water", "tick", "crops"]
+    },
+    "cell_state": {
+      "id": "cell_state",
+      "questionPatterns": ["상태", "state", "ready", "growing"],
+      "answer": "셀의 상태: 'empty'(빈칸), 'planted'(심은 직후), 'growing'(자라는 중), 'ready'(수확 가능).",
+      "example": "cell = get_cell(0, 0)\nif cell.state == 'ready':\n    harvest(0, 0)",
+      "related": ["get_cell", "harvest"]
+    }
+  }
+}
